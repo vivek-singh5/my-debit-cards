@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Debit card benefits</title>
+<meta name="claude:search" content="A personal tracker for the benefits of five Indian debit cards: BOB EaseMyTrip, PNB Imperial, HDFC Platinum, ICICI Visa Platinum and SBI Visa Platinum. Swipe 3D cards, open any benefit for its rules and sources, mark vouchers and lounge visits as used, log quarterly spend, compare net yearly value, and look up Visa and RuPay offer codes. A wallet-style app with springy sheets.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#131211);--ink:light-dark(#1a1817,#f5f2ee);--mut:light-dark(#66605b,#aba49d);--pan:light-dark(#f5f3f0,#1f1d1b);--pan2:light-dark(#e9e5e0,#2d2a27);--line:light-dark(#e2ddd7,#36322e);--hero:#c4420e;--acc:light-dark(var(--hero),color-mix(in oklab,var(--hero) 55%,#fff));
+--spring:linear(0,.009,.035 2.1%,.141,.281 6.7%,.723 12.9%,.938 16.7%,1.017,1.077,1.121,1.149 24.3%,1.159,1.163,1.161,1.154 29.9%,1.129 32.8%,1.051 39.6%,1.017 43.1%,.991,.977 51%,.974 53.8%,.975 57.1%,.997 69.8%,1.003 76.9%,1.004 83.8%,1);--ease:cubic-bezier(.32,.72,0,1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+button,input,textarea{font:inherit;color:inherit}button{border:0;background:none;cursor:pointer;text-align:start;padding:0;-webkit-tap-highlight-color:transparent;transition:transform .5s var(--spring)}button:active{transform:scale(.96)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.1;letter-spacing:-.02em;text-wrap:balance}a{color:var(--acc)}
+.w{max-width:1080px;margin:auto;padding-inline:max(18px,env(safe-area-inset-left))}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+#app{transition:transform .5s var(--ease),border-radius .5s var(--ease);transform-origin:50% 0;padding-bottom:130px;min-height:100vh;background:var(--bg)}
+#app.back{transform:scale(.95);border-radius:26px;overflow:hidden}
+.v{display:none}.v.on{display:block;animation:in .55s var(--ease)}@keyframes in{from{transform:translateX(calc(var(--d,1)*36px));opacity:.2}}
+#hero{background:var(--hero);color:#fff;transition:background .6s var(--ease);padding:26px 0 30px;overflow:hidden}
+#hero h1{font-size:clamp(28px,5vw,40px)}#hero .w>p{opacity:.92;margin-top:6px}
+#deck{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:34px calc(50% - var(--cw)/2) 44px;--cw:min(340px,70vw)}#deck::-webkit-scrollbar{display:none}
+.slot{flex:none;width:var(--cw);aspect-ratio:1.586;scroll-snap-align:center;perspective:1100px}
+.tilt,.flip{width:100%;height:100%;transform-style:preserve-3d;display:block}
+.tilt{transform:translateZ(var(--z,0px)) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));will-change:transform}
+.flip{position:relative;transition:transform .9s var(--spring);color:#fff;border-radius:18px}.flip:active{transform:scale(.97)}.flip.f,.flip.f:active{transform:rotateY(180deg)}
+.flip>span{position:absolute;inset:0;border-radius:18px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;padding:20px;display:flex;flex-direction:column;justify-content:space-between}
+.flip>i{position:absolute;inset:0;border-radius:18px;background:var(--e)}
+.fr{background:linear-gradient(145deg,var(--a),var(--b));transform:translateZ(5px);box-shadow:inset 0 1px 0 #ffffff80,inset 0 0 0 1px #ffffff26}
+.fr::before{content:"";position:absolute;width:120%;aspect-ratio:1;border-radius:50%;left:38%;top:-52%;background:#ffffff14;box-shadow:0 0 0 46px #ffffff0f,0 0 0 96px #ffffff0a}
+.fr::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,#ffffff38 48%,transparent 62%);transform:translateX(var(--gl,0%))}
+.bk{background:var(--b);transform:rotateY(180deg) translateZ(5px);font-size:14px;gap:4px;box-shadow:inset 0 0 0 1px #ffffff26}
+.bk b{display:flex;justify-content:space-between;gap:10px;font-weight:500}.bk b em{font-style:normal;font-weight:650;text-align:end}
+.sh{height:22px;margin:16px 8% 0;border-radius:50%;background:radial-gradient(closest-side,#00000059,transparent)}
+.fr strong{font-size:20px;letter-spacing:-.01em;line-height:1.15;position:relative}.fr small{font-size:14px;position:relative}.chip{width:42px;height:31px;border-radius:7px;background:linear-gradient(135deg,#f4dfa6,#c69a45);box-shadow:inset 0 0 0 1px #0003,inset 14px 0 0 -13px #0006,inset -14px 0 0 -13px #0006;position:relative}
+#sum{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}#sum b{display:block;font-size:clamp(21px,4.6vw,32px);letter-spacing:-.03em;line-height:1.15}#sum span{font-size:14px;opacity:.92}
+#nav5{display:flex;justify-content:center;gap:4px;margin:-22px 0 14px}#nav5 button{width:44px;height:32px;display:grid;place-items:center}#nav5 button::before{content:"";width:8px;height:8px;border-radius:9px;background:#fff8;transition:width .5s var(--spring),background .3s}#nav5 .on::before{width:26px;background:#fff}
+</style>
+<div id="app">
+<section class="v on" id="v-cards">
+<div id="hero"><div class="w"><h1>Debit card benefits</h1><p>Swipe between cards. Tap one to flip it.</p></div>
+<div id="deck" tabindex="0" aria-label="Your cards"></div><div id="nav5"></div>
+<div class="w"><div id="sum"></div></div></div>
+<style>
+.sec{padding-top:30px}.sec h2{font-size:26px;margin-bottom:6px}.sec h3{font-size:19px;margin:28px 0 10px}.mut{color:var(--mut)}
+.list{background:var(--pan);border-radius:22px;overflow:hidden}
+.row{display:flex;align-items:center;gap:14px;width:100%;padding:13px 16px;min-height:64px;position:relative}.row+.row::before{content:"";position:absolute;inset:0 0 auto 66px;border-top:1px solid var(--line)}.list .row:active{transform:none;background:var(--pan2)}
+.ic{flex:none;width:36px;height:36px;border-radius:10px;background:var(--c,var(--hero));display:grid;place-items:center}.ic svg{width:21px;fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.row>div{flex:1}.row b{display:block;font-weight:600;line-height:1.3}.row small{display:block;font-size:14px;color:var(--mut);line-height:1.35;margin-top:2px}
+.pill{flex:none;font-size:13px;font-weight:600;padding:4px 10px;border-radius:99px;background:var(--pan2);white-space:nowrap}.pill.w1{background:light-dark(#ffe1b8,#5b3a0c)}.pill.ok{background:var(--hero);color:#fff}
+.find{width:100%;border:0;border-radius:14px;background:var(--pan);padding:12px 16px;font-size:16px;margin-top:14px;height:48px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 0 2px;scrollbar-width:none}.chips button{flex:none;padding:0 16px;height:44px;border-radius:99px;background:var(--pan);font-weight:550;font-size:15px;text-align:center}.chips .on{background:var(--ink);color:var(--bg)}
+.warn{background:light-dark(#fff0d9,#3a2a12);border-radius:20px;padding:16px 18px;margin-top:16px}.warn b{display:block;margin-bottom:3px}
+.btn{height:50px;border-radius:15px;background:var(--hero);color:#fff;font-weight:650;padding:0 20px;text-align:center}.btn.g{background:var(--pan2);color:var(--ink)}.btn:disabled{opacity:.45}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}.box{background:var(--pan);border-radius:22px;padding:18px}
+input[type=number]{width:100%;height:48px;border:0;border-radius:13px;background:var(--pan2);padding:0 14px;font-size:16px}
+</style>
+<div class="w sec"><h2 id="cname"></h2><p class="mut" id="cverd"></p><div id="cwarn"></div>
+<input class="find" id="q" type="search" placeholder="Search this card's benefits" aria-label="Search benefits"><div class="chips" id="cats"></div><div id="blist"></div></div>
+</section>
+
+<section class="v" id="v-track">
+<style>
+#ring{display:flex;align-items:center;gap:22px;margin:18px 0 6px}#ring svg{width:132px;flex:none;transform:rotate(-90deg)}#ring circle{fill:none;stroke-width:13;stroke:var(--pan2)}#ring .p{stroke:var(--hero);stroke-linecap:round;transition:stroke-dashoffset 1.1s var(--ease)}#ring b{font-size:34px;letter-spacing:-.03em;display:block;line-height:1.1}
+.bar{height:12px;border-radius:9px;background:var(--pan2);overflow:hidden;margin:12px 0 8px}.bar i{display:block;height:100%;border-radius:9px;background:var(--c);transition:width .9s var(--ease)}
+.add{display:flex;gap:8px;margin-top:12px}.add .btn{flex:none;height:48px;background:var(--c)}
+.do{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:2.5px solid var(--c);color:var(--c);font-weight:700;font-size:14px;text-align:center}.do.full{background:var(--c);color:#fff}.do.pop{animation:pop .6s var(--spring)}@keyframes pop{from{transform:scale(.6)}}
+.row .open{flex:1}
+</style>
+<div class="w sec"><h2>Track</h2><p class="mut" id="save">Connecting to your saved data…</p><div id="ring"></div>
+<h3>Do before 31 December 2026</h3><div class="list" id="todo"></div>
+<h3>Quarterly spend that unlocks lounges</h3><p class="mut" style="margin-bottom:12px">Log shop and online spends only. ATM withdrawals don't count.</p><div class="grid" id="spend"></div>
+<h3>Benefits that reset</h3><p class="mut">Tap the circle each time you use one.</p><div class="chips" id="tf"></div><div id="tlist"></div></div>
+</section>
+
+<section class="v" id="v-decide">
+<style>
+.net{display:grid;gap:18px;margin-top:20px}.net div.t{display:flex;justify-content:space-between;gap:12px;align-items:baseline}.net .t b{font-size:17px}.net .t strong{font-size:23px;letter-spacing:-.02em}.net .bar{height:24px;margin:7px 0 4px;border-radius:8px}.net .bar i{border-radius:8px}
+.scroll{overflow-x:auto;margin-inline:-18px;padding-inline:18px}table{border-collapse:collapse;width:100%;min-width:860px;font-size:15px}td,th{padding:12px 14px 12px 0;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}th{font-weight:650}
+label span{display:block;font-size:14px;color:var(--mut);margin-bottom:6px}
+</style>
+<div class="w sec"><h2>Decide</h2><p class="mut">Which cards earn their fee, using only the vouchers you'd really use.</p>
+<div class="net" id="net"></div>
+<p class="mut" style="margin-top:14px;font-size:14px">Voucher face value plus lounge value, minus the yearly fee. Streaming, insurance, reward points and travel or Visa discounts aren't counted, so the low scores for SBI and ICICI leave some value out. SBI's lounge visits aren't counted because I couldn't confirm a number.</p>
+<h3>Your numbers</h3><div class="grid" id="nums"></div>
+<h3>Which vouchers would you use?</h3><div id="tog"></div>
+<h3>Best card for each job</h3><div class="list" id="best"></div>
+<h3>Side by side</h3><div class="scroll" tabindex="0"><table id="cmp"></table></div></div>
+</section>
+
+<section class="v" id="v-offers">
+<div class="w sec"><h2>Visa and RuPay offers</h2><p class="mut">Network offers sit on top of your bank's benefits. Tap one for its code and terms.</p>
+<div class="chips" id="of"></div><div id="ocov"></div><input class="find" id="oq" type="search" placeholder="Search offers" aria-label="Search offers"><div class="list" id="olist" style="margin-top:14px"></div></div>
+</section>
+
+<section class="v" id="v-sources">
+<div class="w sec"><h2>Sources</h2><p class="mut">Checked on 24 December 2026. Banks change terms without much notice, so confirm anything you're about to rely on.</p>
+<h3>What I couldn't confirm</h3><div class="list" id="gaps"></div><h3>Pages used</h3><div class="list" id="srcs"></div></div>
+</section>
+</div>
+
+<style>
+#tab{position:fixed;z-index:5;left:50%;translate:-50% 0;bottom:max(14px,env(safe-area-inset-bottom));display:flex;background:light-dark(#fffffff5,#2a2725f5);border-radius:28px;padding:6px;box-shadow:0 10px 34px #0000003d,inset 0 0 0 1px var(--line);width:min(440px,calc(100% - 24px));transition:transform .5s var(--ease)}#tab.hide{transform:translateY(120px)}
+#tab button{flex:1;height:52px;border-radius:22px;display:grid;justify-items:center;align-content:center;font-size:13px;font-weight:550;position:relative;color:var(--mut)}#tab .on{color:#fff}#tab svg{width:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}#tab i{position:absolute;left:6px;top:6px;bottom:6px;width:calc((100% - 12px)/5);border-radius:22px;background:var(--hero);transition:transform .7s var(--spring),background .6s}
+#dim{position:fixed;inset:0;background:#0007;opacity:0;pointer-events:none;transition:opacity .4s;z-index:8}#dim.on{opacity:1;pointer-events:auto}
+#sheet{position:fixed;z-index:9;left:0;right:0;bottom:0;margin:auto;max-width:620px;max-height:88dvh;overflow:auto;overscroll-behavior:contain;background:var(--bg);border-radius:30px 30px 0 0;padding:0 22px max(26px,env(safe-area-inset-bottom));transform:translateY(105%);visibility:hidden;transition:transform .55s var(--ease),visibility 0s .55s}#sheet.on{transform:translateY(var(--y,0px));visibility:visible;transition:transform .55s var(--ease)}#sheet.drag{transition:none}
+#grab{position:sticky;top:0;background:var(--bg);margin:0 -22px;padding:12px 22px 10px;display:flex;justify-content:space-between;align-items:center;touch-action:none;cursor:grab;z-index:1}#grab::before{content:"";position:absolute;left:50%;top:9px;width:40px;height:5px;margin-left:-20px;border-radius:9px;background:var(--pan2)}
+#x{width:44px;height:44px;border-radius:50%;background:var(--pan);display:grid;place-items:center;font-size:22px;margin-left:auto}
+#sheet h2{font-size:27px;margin:4px 0 8px}#sheet dl{margin:18px 0;display:grid;gap:14px}#sheet dt{font-weight:650;margin-bottom:2px}#sheet dd{margin:0}#sheet .src a{display:block;padding:9px 0;overflow-wrap:anywhere}
+textarea{width:100%;min-height:84px;border:0;border-radius:15px;background:var(--pan);padding:13px;font-size:16px;resize:vertical}.two{display:flex;gap:10px;margin-top:16px}.two .btn{flex:1}
+.code{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--pan);border-radius:16px;padding:10px 10px 10px 18px;font-weight:650;font-size:19px;overflow-wrap:anywhere;margin-top:14px}
+#toast{position:fixed;z-index:12;left:50%;bottom:104px;transform:translate(-50%,40px);opacity:0;pointer-events:none;background:var(--ink);color:var(--bg);border-radius:99px;padding:11px 20px;font-weight:550;transition:transform .6s var(--spring),opacity .3s;white-space:nowrap}#toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+<nav id="tab" aria-label="Sections"></nav><div id="dim"></div>
+<div id="sheet" role="dialog" aria-modal="true" aria-label="Details"><div id="grab"><button id="x" aria-label="Close">×</button></div><div id="sb"></div></div><div id="toast" role="status"></div>
+
+<script>{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),inr=n=>(n<0?'−':'')+'₹'+Math.abs(Math.round(n)).toLocaleString('en-IN');
+const I={lounge:'M5 11V7a3 3 0 013-3h8a3 3 0 013 3v4M3 12a2 2 0 014 0v3h10v-3a2 2 0 014 0v6H3zM6 18v2M18 18v2',travel:'M10 14L3 12l1-2 7 1 5-6c1-1 3-2 4-1s0 3-1 4l-6 5 1 7-2 1zM7 16l-3 3',shop:'M5 8h14l-1 12H6zM9 8V6a3 3 0 016 0v2',fun:'M3 7h18v3a2 2 0 000 4v3H3v-3a2 2 0 000-4zM14 7v10',health:'M12 20S4 15 4 9a4 4 0 018-1 4 4 0 018 1c0 6-8 11-8 11z',cover:'M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6zM9 12l2 2 4-4',points:'M12 3a9 9 0 100 18 9 9 0 000-18zM8.5 8h7M8.5 11h7M9 8c5 0 5 6 0 6l4.500 3.500',limits:'M3 6h18v12H3zM3 10h18M7 15h3',cards:'M3 6h18v12H3zM3 10h18',track:'M12 3a9 9 0 109 9M8 12l3 3 9-10',decide:'M12 4v16M7 20h10M5 7h14M5 7l-3 7h6zM19 7l-3 7h6z',offers:'M4 4h8l8 8-8 8-8-8zM8 8h.01',sources:'M5 4h14v16H5zM9 9h6M9 13h6'};
+const svg=k=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${I[k]}"/></svg>`;
+const CAT={lounge:'Lounges',travel:'Travel',shop:'Shopping',fun:'Entertainment',health:'Wellness',cover:'Insurance',points:'Rewards',limits:'Limits and fees'};
+const S0={
+bob:['Bank of Baroda: EaseMyTrip debit card','https://bankofbaroda.bank.in/digital-products/cards/debit-cards/bank-of-baroda-emt-debit-card'],
+emt:['EaseMyTrip: co-branded cards','https://www.emtcards.in/'],
+pnb:['PNB: debit card types and terms','https://pnb.bank.in/card-index.html'],
+pnb2:['PNB: RuPay Select Imperial benefits (PDF)','https://pnb.bank.in/uploadfile/Cards/PNB_RUPAY_SELECT_IMPERIAL-_OFFER_&_BENEFITS_DETAILS.pdf'],
+hdfc:['HDFC Bank: Platinum debit card','https://www.hdfc.bank.in/debit-cards/platinum-debit-card'],
+hfee:['HDFC Bank: Platinum fees','https://www.hdfc.bank.in/debit-cards/platinum-debit-card/fees-and-charges'],
+hl:['HDFC Bank: debit card lounge access','https://www.hdfc.bank.in/debit-cards/vishesh-debit-card/airport-lounge-access-on-debit-cards'],
+hi:['HDFC Bank: debit card insurance covers','https://www.hdfc.bank.in/debit-cards/platinum-debit-card/insurance-covers-on-hdfc-bank-debit-card'],
+hb:['HDFC Bank: checked baggage insurance','https://www.hdfc.bank.in/debit-cards/platinum-debit-card/checked-baggage-insurance'],
+hg:['HDFC Bank: golf offer terms (PDF)','https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/debit-cards/golf-offer-mastercard-and-visa.pdf'],
+icici:['ICICI Bank: Platinum debit card','https://www.icici.bank.in/personal-banking/cards/debit-card/platinum-chip-card'],
+icn:['ICICI Bank: debit card fee and benefit notice (PDF)','https://www.icici.bank.in/content/dam/icicibank/india/managed-assets/docs/pdf/notice-board-fees-benefits.pdf'],
+rew:['SBI Rewardz: how points work','https://rewardz.sbi.bank.in/content/overview'],
+ib:['IndiaBanks: SBI Platinum International','https://indiabanks.org/products/state-bank-of-india-platinum-international-debit-card'],
+bb:['BankBazaar: SBI Platinum International','https://www.bankbazaar.com/debit-card/sbi-platinum-international-debit-card.html'],
+mm:['MyMoneyMantra: SBI debit card lounges','https://www.mymoneymantra.com/sbi-debit-card-airport-lounge-access'],
+lj:['LoansJagat: SBI Platinum lounge access','https://www.loansjagat.com/debit-card/sbi-platinum-debit-card-lounge-access'],
+visa:['Visa India: debit Platinum and Classic offers','https://www.visa.co.in/pay-with-visa/debit-refresh-offers.html'],
+vall:['Visa India: all offers','https://www.visa.co.in/en_in/visa-offers-and-perks/'],
+vp:['Visa India: Visa Platinum','https://www.visa.co.in/pay-with-visa/find-a-card/visa-platinum.html'],
+rd:['RuPay: domestic offers','https://www.rupay.co.in/domestic-offers'],
+ri:['RuPay: international offers','https://www.rupay.co.in/international-offers/discover'],
+rs:['RuPay: Select debit card','https://www.rupay.co.in/debit-cards'],
+np:['NPCI: RuPay Select debit programme (PDF)','https://www.npci.org.in/uploads/Ru_Pay_OC_030_FY_24_25_Ru_Pay_Debit_Select_Card_Program_w_e_f_1st_April_2025_4789a5ef8e.pdf'],
+mz:['Monzy: RuPay lounge changes in 2026','https://blog.monzy.co/credit-card-news/rupay-lounge-benefits-discontinued-2026'],
+ck:['CreditKeeda: RuPay Platinum benefits from January 2027','https://www.creditkeeda.com/news/rupay-platinum-debit-card-benefits-january-2027'],
+d1:['DesiDime: RuPay Select programme end date','https://www.desidime.com/discussions/rupay-select-program-ends-on-2170438'],
+d2:['DesiDime: RuPay Select quarter shift','https://www.desidime.com/discussions/rupay-select-debit-card-benefit-2171435'],
+d3:['DesiDime: RuPay redemption errors','https://www.desidime.com/discussions/help-rupay-select-debit-card-2202223']};
+const RU='Log in to the RuPay benefits portal linked from your bank with your card, then claim it there.',PQ='PNB says once per calendar quarter. Some RuPay Select users say their quarter now runs 15 October to 14 January, though one PNB Imperial user could still redeem in early October.';
+/* id,cat,title,short,annual value|null,period m/q/h/y/o|'',count,rule,how,status o/r/c,sources,counted by default */
+const b=(id,cat,t,s,v,p,n,rule,how,st,src,on)=>({id,cat,t,s,v,p,n,rule,how,st,src,on});
+const C=[
+{id:'bob',n:'BOB EaseMyTrip',bank:'Bank of Baroda',net:'RuPay',a:'#e8622a',b:'#a83206',h:'#c4420e',fee:707,feeT:'₹599 + GST',dom:8,verd:'Your travel card. The strongest flight and hotel discounts, and lounge visits with no spend rule on the bank page.',
+warn:['Check your lounge access before you fly','RuPay ended lounge access on standard Platinum debit cards on 1 April 2026, but banks can keep it on their own variants. BOB still lists it for this card. Call 1800 5700 to confirm.'],
+back:[['Fee','₹599 + GST a year'],['ATM','₹50,000 a day'],['Shopping','₹1,00,000 a day'],['Help','1800 5700']],
+B:[b('bob-ld','lounge','Domestic lounge','2 visits a quarter',null,'q',2,'No minimum spend is stated on the bank page. EaseMyTrip’s own page says 2 a year, so the two disagree.','Show the card at a lounge on the RuPay list.','c',['bob','emt','mz']),
+b('bob-li','lounge','International lounge','2 visits a year',null,'y',2,'At lounges on RuPay’s international list.','Show the card and boarding pass.','c',['bob','mz']),
+b('bob-fd','travel','Domestic flights','10% off, up to ₹1,000',null,'',0,'No minimum order. Book on EaseMyTrip and pay with this card.','Pay with this card on EaseMyTrip’s site or app.','o',['bob']),
+b('bob-fi','travel','International flights','10% off, up to ₹5,000',null,'',0,'No minimum order. Book on EaseMyTrip and pay with this card.','Pay with this card on EaseMyTrip.','o',['bob']),
+b('bob-hd','travel','Domestic hotels','15% off, up to ₹5,000',null,'',0,'No minimum order. Spree Hotels are 25% off, up to ₹5,000.','Pay with this card on EaseMyTrip.','o',['bob']),
+b('bob-hi','travel','International hotels','15% off, up to ₹10,000',null,'',0,'No minimum order.','Pay with this card on EaseMyTrip.','o',['bob']),
+b('bob-bus','travel','Buses, cabs and activities','10% to 15% off',null,'',0,'Buses 10% up to ₹250. Yolo Bus 15% up to ₹300. Airport transfers and outstation cabs 10% up to ₹1,000. Activities 10% up to ₹1,000.','Pay with this card on EaseMyTrip.','o',['bob']),
+b('bob-ott','fun','Streaming membership','Prime, Zee5 or SonyLIV for a year',null,'y',1,'Pick one of the three each year.',RU,'o',['bob']),
+b('bob-gaana','fun','Gaana Plus','12 months free',null,'y',1,'Once a year.',RU,'o',['bob']),
+b('bob-bms','fun','BookMyShow','₹250 off 2 tickets, once a quarter',1000,'q',1,'Needs 2 tickets. Movies and events both count.',RU,'o',['bob'],1),
+b('bob-shop','shop','Shopping voucher','₹250 a quarter',1000,'q',1,'The bank lists “Big Basket or Blinkit, and Flipkart voucher worth INR 250”. That could mean one ₹250 voucher or two. I counted one. EaseMyTrip’s page says ₹125.',RU,'c',['bob','emt'],1),
+b('bob-acc','cover','Personal accident cover','Up to ₹10 lakh',null,'',0,'Covers accidental death and permanent disability. You need at least 1 shop or online payment on this card in the 30 days before the accident.','Claims go through RuPay’s insurance programme.','o',['bob']),
+b('bob-air','cover','Air accident cover','Up to ₹50 lakh',null,'',0,'Listed by the bank without further terms on the page.','Ask the branch for the claim terms.','o',['bob','emt']),
+b('bob-con','travel','Concierge','24 hours a day',null,'',0,'Flight bookings, table reservations, gift deliveries and more.','Call the RuPay concierge.','o',['bob']),
+b('bob-lim','limits','Daily limits','₹50,000 cash, ₹1,00,000 shopping',null,'',0,'Tap payments up to ₹5,000 without a PIN.','Change limits in bob World.','o',['bob']),
+b('bob-fee','limits','Fees','₹599 + GST a year',null,'',0,'Issuance is also ₹599 + GST.','','o',['bob'])]},
+{id:'pnb',n:'PNB Imperial',bank:'Punjab National Bank',net:'RuPay Select',a:'#a81f4b',b:'#5e0a26',h:'#8a1539',fee:1062,feeT:'₹900 + GST',dom:4,verd:'Your voucher card. ₹9,000 of everyday vouchers a year at face value, if you claim every quarter.',
+warn:['Claim unused vouchers by 31 December','DesiDime users say the current RuPay Select voucher programme ends that day. I found no official notice confirming it.'],
+back:[['Fee','₹900 + GST a year'],['ATM','₹1,50,000 a day'],['Shopping','₹5,00,000 a day'],['Concierge','1800 26 78729']],
+B:[b('pnb-ld','lounge','Domestic lounge','1 visit a quarter',null,'q',1,'PNB’s Imperial page states no spend rule. Reports say PNB’s RuPay Select cards need ₹5,000 of shop or online spend in the previous quarter since 15 April 2026. Their example: January to March spend covers 15 April to 14 July.','Show the card at a lounge on the RuPay list.','c',['pnb','pnb2','mz']),
+b('pnb-li','lounge','International lounge','1 visit a quarter',null,'q',1,'At lounges on RuPay’s international list. A spend rule may apply here too, since RuPay made Select lounge access spend-based.','Show the card and boarding pass.','c',['pnb2','mz']),
+b('pnb-myn','shop','Myntra','₹500 voucher a quarter',2000,'q',1,PQ,RU,'o',['pnb2','d2'],1),
+b('pnb-dec','shop','Decathlon','₹500 voucher a quarter',2000,'q',1,PQ,RU,'o',['pnb2','d2'],1),
+b('pnb-rel','shop','Reliance Digital','₹500 voucher a quarter',2000,'q',1,PQ,RU,'o',['pnb2','d2'],1),
+b('pnb-bli','shop','Blinkit','₹250 voucher a quarter',1000,'q',1,PQ,RU,'o',['pnb2','d2'],1),
+b('pnb-kal','shop','Kalyan','₹2,000 voucher each half-year',4000,'h',1,'Check the minimum purchase on the portal before counting on it. One DesiDime user couldn’t find this voucher there.',RU,'o',['pnb2','d3']),
+b('pnb-tax','shop','ClearTax','₹2,950 voucher a year',2950,'y',1,'Only worth it if you’d pay ClearTax to file.',RU,'o',['pnb2']),
+b('pnb-ott','fun','Streaming membership','Prime or Hotstar for a year',null,'y',1,'Pick one each year.',RU,'o',['pnb2']),
+b('pnb-gaana','fun','Gaana','1 year free',null,'y',1,'Once a year.',RU,'o',['pnb2']),
+b('pnb-bms','fun','BookMyShow','₹250 voucher a quarter',1000,'q',1,PQ,RU,'o',['pnb2','d2'],1),
+b('pnb-swi','fun','Swiggy One','3 months free, once a year',null,'y',1,'Once per calendar year.',RU,'o',['pnb2']),
+b('pnb-mmt','travel','MakeMyTrip','10% off, up to ₹1,500, once a year',1500,'y',1,'Once per calendar year.',RU,'o',['pnb2']),
+b('pnb-med','health','Health check-up','1 a year',null,'y',1,'At SRL Diagnostics or Thyrocare.',RU,'o',['pnb2']),
+b('pnb-apo','health','Apollo Pharmacy','₹250 voucher a quarter',1000,'q',1,PQ,RU,'o',['pnb2','d2'],1),
+b('pnb-spa','health','Spa or salon','1 session each half-year',null,'h',1,'Four Fountains, Kairali, Aroma Thai, O2 Spa, or a Lakmé Salon gift card.',RU,'o',['pnb2']),
+b('pnb-cult','health','Cult.fit home workouts','90 days, every quarter',null,'q',1,'Online workouts, not gym access.',RU,'o',['pnb2']),
+b('pnb-golf','health','Golf','1 lesson or round a quarter',null,'q',1,'Through Golftripz.',RU,'o',['pnb2']),
+b('pnb-acc','cover','Personal accident cover','Up to ₹10 lakh',null,'',0,'Covers accidental death and permanent total disability. You need at least 1 shop or online payment on this card in the 30 days before the accident.','PNB’s cards page links the claim forms.','o',['pnb']),
+b('pnb-con','travel','Concierge','24 hours a day',null,'',0,'Hindi, English and several regional languages.','Call 1800 26 78729.','o',['pnb2','np']),
+b('pnb-ncmc','limits','Metro and bus payments','Works offline on NCMC lines',null,'',0,'Works where NCMC is live, such as Delhi Metro.','Tap at the gate.','o',['pnb']),
+b('pnb-lim','limits','Daily limits','₹1,50,000 cash, ₹5,00,000 shopping',null,'',0,'Tap payments up to ₹5,000, which is also the daily tap limit.','','o',['pnb']),
+b('pnb-fee','limits','Fees','₹900 + GST a year',null,'',0,'Issuance ₹600 + GST. Replacement ₹600 + GST. PNB issues this card to people with a ₹1 lakh average monthly balance or a gross salary above ₹1.5 lakh, in eligible accounts.','','o',['pnb'])]},
+{id:'hdfc',n:'HDFC Platinum',bank:'HDFC Bank',net:'Visa or Mastercard',a:'#2768ab',b:'#0b2f59',h:'#154a82',fee:1003,feeT:'₹850 + GST',dom:8,verd:'Your insurance and movie card. The widest cover, and monthly cashback on tickets and Swiggy.',
+warn:['Reach ₹10,000 by 31 December','That earns 2 lounge vouchers, valid until 31 March 2027.'],
+back:[['Fee','₹850 + GST a year'],['ATM','₹1,00,000 a day'],['Shopping','₹5,00,000 a day'],['Help','1800 1600']],
+B:[b('hdfc-l','lounge','Domestic lounge','2 visits a quarter',null,'q',2,'Spend ₹10,000 in a calendar quarter. A voucher link comes by SMS or email in 2 to 3 working days. Vouchers last until the end of the next quarter. Card bill payments and ATM withdrawals don’t count. Swiping the card stopped working on 10 January 2026.','Claim the voucher from the link, then show the code at the lounge.','o',['hdfc','hl']),
+b('hdfc-bms','fun','BookMyShow','25% back, up to 250 points a month',3000,'m',1,'You’d need about ₹1,000 of tickets a month to reach the cap. Value assumes 1 point is worth ₹1. Terms are dated February 2025.','Pay by card on BookMyShow directly. UPI and wallets don’t count.','o',['hdfc']),
+b('hdfc-swi','shop','Swiggy','5% back, up to 150 points a month',1800,'m',1,'You’d need about ₹3,000 a month on Swiggy to reach the cap. Covers food, Instamart, Dineout and Genie. Value assumes 1 point is worth ₹1.','Pay by card on Swiggy. UPI and wallets don’t count.','o',['hdfc']),
+b('hdfc-int','points','Spending abroad','5 points, up to 350 a month',null,'',0,'For foreign-currency purchases of ₹200 or more, outside India, Nepal and Bhutan. The bank charges a 3.5% currency markup.','Pay by card in the local currency.','o',['hdfc','hfee']),
+b('hdfc-red','points','Redeeming points','From 250 points, within 12 months',null,'',0,'Points expire after 12 months. They’re lost if you close the account or change to another card type. The bank’s fees page still describes an older points scheme.','NetBanking › Pay › Cards › Debit Cards › Redeem Reward Points.','o',['hdfc','hfee']),
+b('hdfc-sb','points','SmartBuy and PayZapp','Up to 5% cashback',null,'',0,'Rates vary by offer.','Shop through SmartBuy and pay with this card.','o',['hdfc']),
+b('hdfc-golf','health','Golf','4 rounds and 12 lessons a year',null,'m',1,'At most 1 round and 1 lesson a month. Only for the Visa Signature and Mastercard World versions, after ₹10,000 of spend in the previous quarter. Cancel at least 3 days ahead.','Visa: teepassindia.thriwe.com. Mastercard: 1800 102 6263.','o',['hdfc','hg']),
+b('hdfc-acc','cover','Accidental death cover','₹5 lakh, up to ₹15 lakh',null,'',0,'Air, road or rail. Needs 1 shop or online payment in the last 90 days. The extra ₹10 lakh depends on your spend over 12 months. Domestic air is covered only if you bought the ticket with this card.','Your nominee must claim at a branch within 1 month.','o',['hdfc','hi']),
+b('hdfc-air','cover','International air cover','₹3 crore',null,'',0,'Only when the international ticket was bought with this card.','Claim at a branch within 1 month.','o',['hdfc','hi']),
+b('hdfc-bag','cover','Checked baggage','Up to ₹2 lakh, trips abroad only',null,'',0,'Covers fire, theft, burglary and vehicle accidents outside India. Needs 1 purchase in the previous 3 months.','Claim at a branch within 30 days with an FIR and proof of value.','o',['hdfc','hb']),
+b('hdfc-fire','cover','Fire and burglary','Up to ₹2 lakh for 90 days',null,'',0,'Covers items bought with this card.','Claim at a branch within 30 days.','o',['hdfc','hb']),
+b('hdfc-zero','cover','Zero liability','Fraudulent shop payments',null,'',0,'Covers shop transactions up to 30 days before you report the card lost.','Report the loss immediately: 1800 1600.','o',['hdfc']),
+b('hdfc-emi','shop','Debit card EMI','Purchases above ₹5,000',null,'',0,'No-cost EMI on some brands. Needs a pre-approved limit.','Check your pre-approved limit with the bank.','o',['hdfc']),
+b('hdfc-fuel','points','Fuel','No surcharge at HPCL, IOCL, BPCL',null,'',0,'Only on HDFC Bank swipe machines at government fuel outlets.','Ask for the HDFC machine.','o',['hdfc']),
+b('hdfc-lim','limits','Daily limits','₹1,00,000 cash, ₹5,00,000 shopping',null,'',0,'Cash is capped at ₹50,000 a day for the first 6 months of the account, and ₹10 lakh a month. Shops can give up to ₹2,000 cash at a time.','','o',['hdfc']),
+b('hdfc-fee','limits','Fees','₹850 + GST a year',null,'',0,'Replacement ₹200 + tax. Declined transaction ₹25 + tax. Rail tickets ₹30 + 1.8%. Currency markup 3.5%.','','o',['hfee'])]},
+{id:'icici',n:'ICICI Visa Platinum',bank:'ICICI Bank',net:'Visa Platinum',a:'#a8703f',b:'#5c3517',h:'#80502a',fee:354,feeT:'₹300 + GST',dom:4,verd:'Your low-fee card. Few perks of its own, so its value is Visa offers and big online payments.',
+warn:['Reach ₹10,000 by 31 December','If your account qualifies, that unlocks 1 domestic lounge visit from 5 January 2027.'],
+back:[['Fee','₹300 + GST a year'],['ATM','₹50,000 a day'],['Online','₹7,50,000 a day'],['Help','1800 1080']],
+B:[b('icici-l','lounge','Domestic lounge','Up to 1 visit a quarter',null,'q',1,'The bank ties this to Select Banking customers whose savings account opened on or after 1 August 2025. You then need one of: ₹10,000 spent in the previous quarter, ₹2 lakh in balances and deposits, or a ₹25 lakh relationship value. Salary accounts use the ₹10,000 rule only. Ask the bank if your account is older.','Swipe the card at a lounge on ICICI’s list. Access starts on the 5th of the month after the quarter ends.','c',['icici']),
+b('icici-pt','points','Reward points','1 per ₹200, or 2 abroad',null,'',0,'No points on mutual funds, telecom, education, utilities, insurance, government payments, fuel, post office, wallets or transfers.','Redeem for vouchers, travel, electronics and more.','o',['icici']),
+b('icici-fuel','points','Fuel','No surcharge at HPCL, IOCL, BPCL',null,'',0,'On ICICI Bank swipe machines at selected outlets.','Ask for the ICICI machine.','o',['icici']),
+b('icici-ins','cover','Insurance','None listed',null,'',0,'ICICI’s Platinum page doesn’t list any insurance. Other sites mention cover but I couldn’t confirm it.','Ask the bank before relying on any.','c',['icici']),
+b('icici-lim','limits','Daily limits','₹50,000 cash in India, ₹1,00,000 abroad',null,'',0,'Online payments up to ₹7.5 lakh a day.','','o',['icici']),
+b('icici-fee','limits','Fees','₹300 + GST a year',null,'',0,'Replacement ₹300 + GST. ICICI’s 2026 fee and movie changes name other cards, not Platinum. The higher fee for paying in rupees abroad applies to all debit cards, so choose local currency.','','o',['icici','icn'])]},
+{id:'sbi',n:'SBI Visa Platinum',bank:'State Bank of India',net:'Visa Platinum',a:'#1c93b8',b:'#084a63',h:'#0b6b8c',fee:384,feeT:'₹325 + GST',dom:0,verd:'Your points card. It pays 2 points per ₹200 on almost everything, double that abroad.',
+warn:['SBI’s own card page wouldn’t open','Fees, limits and lounge access here come from comparison sites. Points come from SBI’s Rewardz site.'],
+back:[['Fee','₹325 + GST from year 2'],['ATM','₹1,00,000 a day'],['Shopping','₹2,00,000 a day'],['Points','2 per ₹200']],
+B:[b('sbi-l','lounge','Domestic lounge','Listed, number not confirmed',null,'',0,'IndiaBanks says it’s included on selected Platinum variants. MyMoneyMantra says it depends on Visa’s terms. LoansJagat gives different answers on different pages.','Ask SBI, or try the card at the lounge desk before you count on it.','c',['ib','mm','lj']),
+b('sbi-pt','points','Reward points','2 per ₹200',null,'',0,'Almost all shop and online spends count, except wallet loads. Caps: 1,000 points a transaction and 10,000 a month. New points are locked for 30 days.','Register on SBI Rewardz to see and redeem them.','o',['rew']),
+b('sbi-int','points','Spending abroad','4 points per ₹200',null,'',0,'Foreign purchases carry a 3% fee + GST.','Pay by card in the local currency.','o',['rew','ib']),
+b('sbi-mile','points','Monthly milestone','1,000 points for ₹1 lakh of spend',null,'m',1,'Counts shop and online spend. Awarded once a month at month end.','Automatic.','o',['rew']),
+b('sbi-bday','points','Birthday month','Double points',null,'y',1,'On spends during your birth month.','Automatic.','o',['rew']),
+b('sbi-act','points','New card bonus','300 points',null,'o',1,'Use a new or renewed card 3 times within 2 months, at least ₹2,000 each: 50, 100, then 150 points.','Automatic.','o',['rew']),
+b('sbi-tier','points','Tier multiplier','1.5× or 2× points',null,'',0,'Affluent is 1.5× from 2,000 points a month. Elite is 2× from 7,000 points a month.','Reviewed on the 10th of each month.','o',['rew']),
+b('sbi-ins','cover','Insurance','Not confirmed',null,'',0,'LoansJagat mentions accident and lost-card cover without amounts. I couldn’t confirm it with SBI.','Ask SBI before relying on any.','c',['lj']),
+b('sbi-lim','limits','Daily limits','₹1,00,000 cash, ₹2,00,000 shopping',null,'',0,'Online spend at foreign sites is listed as ₹50,000.','','r',['ib','bb']),
+b('sbi-fee','limits','Fees','₹325 + GST from the second year',null,'',0,'Other sites say ₹250 or ₹350. Issuance and replacement are ₹300 + GST each. The January 2027 SBI fee rise in the news is about RuPay cards.','','r',['ib','bb','mm'])]}];
+const ALL=C.flatMap(c=>c.B.map(x=>(x.c=c,x))),by=Object.fromEntries(ALL.map(x=>[x.id,x]));
+const VP='VISAPLATINUMDC',E='31 Dec 2026',V=(t,s,code,end,d)=>({k:'Visa',t,s,code,end,d}),R=(t,s,d)=>({k:'RuPay',t,s,code:'',end:'31 Jul 2027',d:d||'Redeem from RuPay’s offers page.'});
+const T2P='Pay by tapping the card at the store. Read the full terms on Visa’s page first.';
+const O=[V('Visa activation voucher','₹50 voucher, once per card','','31 Mar 2027','Make 1 purchase, then log in at visarewards.razorpay.com and pay ₹1 to claim. For Visa Classic and Platinum debit cards.'),
+V('Swiggy','10% off, up to ₹75',VP,E,'Minimum ₹300. Twice per card per month. Food orders only.'),V('Swiggy Instamart','5% off, up to ₹100',VP,E,'Minimum ₹499. Twice per card per month.'),V('Zepto','₹75 off above ₹750',VP,E,'Twice per card per month.'),V('Blinkit','10% off, up to ₹100',VP,E,'Minimum ₹800. Once per card per month.'),V('Zomato','10% off, up to ₹100','VISADC',E,'Minimum ₹600. Once per card per month.'),V('Meesho','20% off, up to ₹75','',E,'Minimum ₹99. Three times per card per month. Applied automatically.'),V('Paytm bills','10% off, up to ₹100',VP,E,'Minimum ₹499. Once per card per month.'),V('SonyLIV','25% off, up to ₹200','VISA25',E,'Once per card per month.'),V('Zee5','30% off, up to ₹210','',E,'Once a month. Visa’s page gives both 31 December 2026 and 31 March 2027 as the end date.'),
+V('Yatra flights','₹600 off each passenger, up to ₹1,800','ATRADN',E,'Domestic flights. Once per user per month.'),V('Yatra hotels','12% off, up to ₹5,000','YATRVISAHOTEL','30 Sep 2027','Domestic hotels. Once per user.'),V('EaseMyTrip','₹1,000 off international flights','EMTVISA',E,'Minimum ₹15,000. Once per customer. Listed on Bank of Baroda’s site for Visa cards.'),V('Qatar Airways','Up to 10% off','APVISA26','','Check dates and routes on Visa’s page.'),V('IHG Hotels','20% off in Asia Pacific','','','Check the terms on Visa’s page.'),V('Tata CLiQ Luxury','₹1,250 off ₹10,000','','','Check the terms on Visa’s page.'),
+V('Reliance Trends','10% off, up to ₹500','',E,'Tap to pay ₹3,000 or more. Once per card per month.'),V('More','5% off, up to ₹200','','','Minimum ₹1,000. '+T2P),V('Shoppers Stop','5% off, up to ₹1,000','','',T2P),V('Lulu','5% off, up to ₹500','','','Minimum ₹3,500. '+T2P),V('A2B','10% off, up to ₹250','','','Minimum ₹500. '+T2P),V('Star Bazaar','Save up to ₹500','','',T2P),V('Centro','10% off, up to ₹500','','',T2P),V('Intune','5% off, up to ₹500','','',T2P),V('Metro Cash & Carry','5% off, up to ₹500','','',T2P),V('Fashion Factory','5% off, up to ₹500','','',T2P),V('Paytm Metro','50% off up to ₹50, or 25% up to ₹20','','','Two separate offers. Read the terms on Visa’s page.'),
+V('Visa concierge','24-hour assistant','','','For Visa Platinum. Use the Visa Concierge app.'),V('Lost card help abroad','Block, replace, emergency cash','','','Visa’s global customer assistance for Platinum cards.'),
+R('Reliance Digital','₹1,000 off ₹20,000'),R('Lenovo','₹3,500 off laptops and PCs','At the Lenovo online store.'),R('JBL','15% off bestsellers'),R('KFC','Free popcorn above ₹499','Dine-in and takeaway, through the kiosk or KFC app.'),R('Behrouz Biryani','30% off, up to ₹125','Minimum ₹249.'),R('EatSure','30% off above ₹249'),{...R('Shopping in Japan','5% off at electronics stores'),end:'31 Mar 2027',d:'On RuPay JCB acceptance: Yamada, BIC Camera, Sofmap, Kojima and Joshin, on top of 10% tax-free. Check that your card is a JCB one.'},R('Spotify Premium','2 months free'),R('ET Prime','25% off 1 year or longer'),R('Wall Street Journal','35% off a yearly plan'),R('Lionsgate Play','20% off a yearly plan'),
+{k:'RuPay',t:'New RuPay Platinum rewards',s:'Apollo, BookMyShow and SonyLIV',code:'',end:'Starts 15 Jan 2027',d:'Published by Canara Bank under a RuPay circular. ₹10,000 a year earns an Apollo health membership. ₹20,000 a quarter earns buy 1 get 1 movie tickets and a ₹250 coffee. ₹25,000 a quarter earns 3 months of SonyLIV. Special variants are excluded, so ask BOB whether the EaseMyTrip card is in.',u:'ck'}];
+
+/* state */
+let D={},ready=0,db=null,uid='',card=0,tab='cards',cat='all',tf='all',of='Visa',cur=null,dq={};const LS='debit-benefits-v1';
+const now=()=>new Date(),MS=864e5;
+const per=(p,d=now())=>{const y=d.getFullYear(),m=d.getMonth();return p=='m'?[new Date(y,m,1),new Date(y,m+1,1)]:p=='q'?[new Date(y,m-m%3,1),new Date(y,m-m%3+3,1)]:p=='h'?[new Date(y,m<6?0:6,1),new Date(y,m<6?6:12,1)]:p=='y'?[new Date(y,0,1),new Date(y+1,0,1)]:[new Date(0),new Date(9e14)]};
+const used=x=>{const[a,z]=per(x.p);return(D[x.id]?.log||[]).filter(t=>t>=+a&&t<+z).length};
+const left=p=>Math.max(1,Math.ceil((per(p)[1]-now())/MS));
+const PN={m:'this month',q:'this quarter',h:'this half-year',y:'this year',o:'once'};
+const toast=t=>{$('toast').textContent=t;$('toast').classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').classList.remove('on'),1900)};
+function put(id,v){if(!ready){toast('Still loading your saved data');return false}D[id]=v;
+ if(db)dq[id]=(dq[id]||Promise.resolve()).then(()=>db.doc('data/users/'+uid+'/'+id).set(v)).catch(()=>toast('Couldn’t save. Check your connection'));
+ else try{localStorage.setItem(LS,JSON.stringify(D))}catch{toast('This browser won’t save changes')}
+ draw();return true}
+const set=()=>D.settings||{},isOn=x=>set().on?.[x.id]??!!x.on,feeOf=c=>set().fee?.[c.id]??c.fee;
+const visits=()=>set().visits??4,worth=()=>set().worth??500;
+const net=c=>c.B.filter(x=>x.v&&isOn(x)).reduce((s,x)=>s+x.v,0)+Math.min(visits(),c.dom)*worth()-feeOf(c);
+const row=(x,extra='')=>`<button class="row" data-b="${x.id}"><span class="ic" style="--c:${x.c.h}">${svg(x.cat)}</span><div><b>${esc(x.t)}</b><small>${esc(x.s)}</small></div>${extra}</button>`;
+const stat=x=>x.st=='c'?'<span class="pill w1">Check first</span>':x.p?`<span class="pill ${used(x)>=x.n?'ok':''}">${used(x)} of ${x.n} used</span>`:'';
+
+/* cards view */
+$('deck').innerHTML=C.map((c,i)=>`<div class="slot"><div class="tilt" style="--a:${c.a};--b:${c.b};--e:color-mix(in srgb,${c.b} 70%,#000)"><button class="flip" data-f="${i}" aria-label="${c.n}, tap to flip">${[-4,-2,0,2,4].map(z=>`<i style="transform:translateZ(${z}px)"></i>`).join('')}<span class="fr"><strong>${c.n}</strong><u class="chip"></u><small>${c.bank}<br>${c.net}</small></span><span class="bk">${c.back.map(r=>`<b>${r[0]}<em>${r[1]}</em></b>`).join('')}</span></button></div><div class="sh"></div></div>`).join('');
+$('nav5').innerHTML=C.map((c,i)=>`<button data-go="${i}" aria-label="${c.n}"></button>`).join('');
+const deck=$('deck'),slots=[...deck.children],calm=matchMedia('(prefers-reduced-motion:reduce)').matches;let raf=0;
+function pose(){raf=0;if(!deck.clientWidth)return;const m=deck.scrollLeft+deck.clientWidth/2;let best=0,bd=1e9;slots.forEach((s,i)=>{const o=(s.offsetLeft-deck.offsetLeft+s.offsetWidth/2-m)/s.offsetWidth,t=s.firstChild,k=Math.max(-1.6,Math.min(1.6,o));if(Math.abs(o)<bd)bd=Math.abs(o),best=i;if(!calm){t.style.setProperty('--ry',-k*46+'deg');t.style.setProperty('--z',-Math.abs(k)*150+'px');t.style.setProperty('--gl',-k*90+'%')}});if(best!=card){slots[card].querySelector('.flip').classList.remove('f');card=best;cat='all';$('q').value='';drawCard()}}
+deck.addEventListener('scroll',()=>raf||(raf=requestAnimationFrame(pose)),{passive:true});
+const go=i=>{i=Math.max(0,Math.min(4,i));const s=slots[i];deck.scrollTo({left:s.offsetLeft-deck.offsetLeft+s.offsetWidth/2-deck.clientWidth/2,behavior:calm?'auto':'smooth'})};
+deck.addEventListener('keydown',e=>{const k={ArrowRight:1,ArrowLeft:-1}[e.key];if(k){e.preventDefault();go(card+k)}});
+deck.addEventListener('pointermove',e=>{if(e.pointerType!='mouse'||calm)return;const s=slots[card],r=s.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;if(Math.abs(x)>.6||Math.abs(y)>.7)return;const t=s.firstChild.style;t.setProperty('--ry',x*26+'deg');t.setProperty('--rx',-y*20+'deg');t.setProperty('--gl',x*110+'%')});
+deck.addEventListener('pointerleave',()=>{slots.forEach(s=>s.firstChild.style.setProperty('--rx','0deg'));pose()});
+function drawCard(){const c=C[card];document.documentElement.style.setProperty('--hero',c.h);[...$('nav5').children].forEach((b,i)=>b.classList.toggle('on',i==card));
+ const v=c.B.filter(x=>x.v&&x.on).reduce((s,x)=>s+x.v,0),av=c.B.filter(x=>x.p&&x.p!='o'&&used(x)<x.n).length;
+ $('sum').innerHTML=`<div><b>${c.feeT.split(' ')[0]}</b><span>yearly fee, plus GST</span></div><div><b>${v?inr(v):'None'}</b><span>fixed vouchers a year</span></div><div><b>${av}</b><span>perks open now</span></div>`;
+ $('cname').textContent=c.n;$('cverd').textContent=c.verd;$('cwarn').innerHTML=`<div class="warn"><b>${c.warn[0]}</b>${c.warn[1]}</div>`;
+ const cs=[...new Set(c.B.map(x=>x.cat))];$('cats').innerHTML=['all',...cs].map(k=>`<button data-cat="${k}" class="${k==cat?'on':''}">${k=='all'?'All':CAT[k]}</button>`).join('');drawList()}
+function drawList(){const c=C[card],q=$('q').value.toLowerCase(),L=c.B.filter(x=>(cat=='all'||x.cat==cat)&&(x.t+x.s+x.rule).toLowerCase().includes(q));
+ $('blist').innerHTML=Object.keys(CAT).map(k=>{const l=L.filter(x=>x.cat==k);return l.length?`<h3>${CAT[k]}</h3><div class="list">${l.map(x=>row(x,stat(x))).join('')}</div>`:''}).join('')||'<p class="mut" style="padding:24px 0">Nothing matches. Try another word or choose All.</p>'}
+
+/* track */
+const TD=[['t-pnbv','pnb','Claim PNB vouchers','Quarterly, half-yearly and yearly ones. Forum users expect the programme to end.'],['t-hdfc','hdfc','Spend ₹10,000 on HDFC','Earns 2 lounge vouchers, valid to 31 March.'],['t-pnbs','pnb','Spend ₹5,000 on PNB','Likely unlocks your next lounge visit.'],['t-icici','icici','Spend ₹10,000 on ICICI','Unlocks 1 lounge visit from 5 January, if your account qualifies.'],['t-bobv','bob','Claim BOB’s yearly perks','Streaming, Gaana and this quarter’s vouchers.'],['t-visa','sbi','Use Visa codes on SBI and ICICI','Most end on 31 December.']];
+const SP=[['hdfc',10000,'2 lounge vouchers'],['icici',10000,'1 lounge visit next quarter'],['pnb',5000,'1 lounge visit next quarter']];
+const cc=i=>C.find(c=>c.id==i),sp=i=>{const[a,z]=per('q');return(D['spend-'+i]?.log||[]).filter(e=>e.t>=+a&&e.t<+z)};
+$('spend').innerHTML=SP.map(([i,g,w])=>`<form class="box" style="--c:${cc(i).h}" data-sp="${i}"><b>${cc(i).n}</b><div class="bar"><i id="sb-${i}" style="width:0"></i></div><p class="mut" id="st-${i}"></p><div class="add"><input type="number" inputmode="decimal" min="1" step="any" id="amt-${i}" placeholder="Amount in ₹" aria-label="Amount spent on ${cc(i).n}"><button class="btn">Add</button></div><button type="button" class="mut" data-unsp="${i}" style="min-height:44px;font-size:15px">Undo last entry</button></form>`).join('');
+function drawTrack(){const T=ALL.filter(x=>x.p&&x.p!='o'),dn=T.reduce((s,x)=>s+Math.min(used(x),x.n),0),tt=T.reduce((s,x)=>s+x.n,0),val=ALL.filter(x=>x.v&&x.p).reduce((s,x)=>s+(D[x.id]?.log||[]).filter(t=>t>=+per('y')[0]).length*x.v/({m:12,q:4,h:2,y:1}[x.p]*x.n),0);
+ if(!$('rp'))$('ring').innerHTML='<svg viewBox="0 0 132 132" aria-hidden="true"><circle cx="66" cy="66" r="58"/><circle id="rp" class="p" cx="66" cy="66" r="58" stroke-dasharray="364.4" stroke-dashoffset="364.4"/></svg><div id="rt"></div>';
+ $('rp').style.strokeDashoffset=364.4*(1-dn/tt);$('rp').style.opacity=dn?1:0;$('rt').innerHTML=`<b>${dn} of ${tt}</b><span class="mut">uses claimed in their current periods. This quarter ends in ${left('q')} day${left('q')>1?'s':''}.</span><p style="margin-top:6px"><strong>${inr(val)}</strong> of vouchers and cashback claimed this year, at most</p>`;
+ const past=now()>=new Date(2027,0,1);$('todo').innerHTML=past?'<div class="row"><div><b>These deadlines have passed</b><small>Watch the quarterly spend below for the next ones.</small></div></div>':TD.map(([k,c,t,s])=>`<div class="row"><span class="ic" style="--c:${cc(c).h}">${svg('track')}</span><div><b>${t}</b><small>${s}</small></div><button class="do ${D[k]?.done?'full':''}" style="--c:${cc(c).h}" data-td="${k}" aria-pressed="${!!D[k]?.done}" aria-label="Done: ${t}">${D[k]?.done?'✓':''}</button></div>`).join('');
+ SP.forEach(([i,g,w])=>{const s=sp(i).reduce((a,e)=>a+e.a,0);$('sb-'+i).style.width=Math.min(100,s/g*100)+'%';$('st-'+i).textContent=s>=g?`Done. ${inr(s)} logged, earns ${w}.`:`${inr(s)} of ${inr(g)}. ${inr(g-s)} to go for ${w}.`});
+ $('tf').innerHTML=[['all','All cards'],...C.map(c=>[c.id,c.n])].map(([k,n])=>`<button data-tf="${k}" class="${k==tf?'on':''}">${n}</button>`).join('');
+ $('tlist').innerHTML=['m','q','h','y'].map(p=>{const l=T.filter(x=>x.p==p&&(tf=='all'||x.c.id==tf));return l.length?`<h3>${{m:'Monthly',q:'Quarterly',h:'Half-yearly',y:'Yearly'}[p]} · ${left(p)} day${left(p)>1?'s':''} left</h3><div class="list">${l.map(x=>{const u=used(x);return`<div class="row"><span class="ic" style="--c:${x.c.h}">${svg(x.cat)}</span><button class="open" data-b="${x.id}"><b>${x.t}</b><small>${x.c.n}. ${x.s}</small></button><button class="do ${u>=x.n?'full':''}" style="--c:${x.c.h}" data-use="${x.id}" aria-label="Mark ${x.t} on ${x.c.n} used, ${u} of ${x.n}">${u>=x.n?'✓':u+'/'+x.n}</button></div>`}).join('')}</div>`:''}).join('')}
+
+/* decide */
+$('nums').innerHTML=`<label class="box"><span>Domestic lounge visits you'd use a year</span><input type="number" min="0" max="50" id="n-visits"></label><label class="box"><span>What one visit is worth to you (₹, my starting guess)</span><input type="number" min="0" id="n-worth"></label>`+C.map(c=>`<label class="box"><span>${c.n} fee you pay a year (₹, with GST)</span><input type="number" min="0" id="n-${c.id}"></label>`).join('');
+const BF=[['bob','travel','Flights and hotels','BOB EaseMyTrip. 10% to 15% off with no minimum order.'],['hdfc','cover','International ticket, for the cover','HDFC. ₹3 crore air cover if you buy the ticket with it. BOB’s discount is up to ₹5,000 instead.'],['bob','lounge','Domestic lounges','BOB, once confirmed. HDFC gives the same 2 a quarter after ₹10,000 of spend.'],['pnb','lounge','International lounges','PNB lists 4 a year. BOB lists 2.'],['pnb','shop','Shopping vouchers','PNB. Myntra, Decathlon, Reliance Digital, Blinkit, Apollo and BookMyShow each quarter.'],['hdfc','fun','Movies','HDFC monthly, plus the BOB and PNB ₹250 offers each quarter.'],['sbi','shop','Food delivery and groceries','ICICI or SBI with a Visa code: up to ₹75 off Swiggy, twice a month on each card.'],['sbi','points','Bills and everyday spends','SBI. It has the fewest points exclusions.'],['pnb','limits','Withdrawing a lot of cash','PNB. ₹1,50,000 a day.'],['icici','limits','One big online payment','ICICI. ₹7,50,000 a day.'],['hdfc','health','Golf','HDFC, on its Visa Signature or Mastercard World version. PNB gives 1 a quarter.']];
+$('best').innerHTML=BF.map(([c,i,t,s])=>`<div class="row"><span class="ic" style="--c:${cc(c).h}">${svg(i)}</span><div><b>${t}</b><small>${s}</small></div></div>`).join('');
+$('cmp').innerHTML='<tr><th class="name">Feature</th>'+C.map(c=>`<th>${c.n}</th>`).join('')+'</tr>'+[['Yearly fee',...C.map(c=>c.feeT)],['Domestic lounge','2 a quarter','1 a quarter','2 a quarter','Up to 1 a quarter','Not confirmed'],['Lounge spend rule','None stated','₹5,000 last quarter, reported','₹10,000 this quarter','₹10,000 last quarter, or balance','Not confirmed'],['International lounge','2 a year','1 a quarter','None listed','None listed','Not confirmed'],['Streaming','Prime, Zee5 or SonyLIV','Prime or Hotstar','None','Visa discounts','Visa discounts'],['Accident cover','₹10 lakh','₹10 lakh','₹5 to ₹15 lakh','None listed','Not confirmed'],['Air cover','₹50 lakh','None listed','₹3 crore, international','None listed','Not confirmed'],['Points','None listed','None listed','On Swiggy, movies, abroad','1 per ₹200','2 per ₹200'],['ATM a day','₹50,000','₹1,50,000','₹1,00,000','₹50,000','₹1,00,000'],['Shopping a day','₹1,00,000','₹5,00,000','₹5,00,000','₹7,50,000 online','₹2,00,000']].map(r=>`<tr>${r.map((x,i)=>i?`<td>${x}</td>`:`<th class="name">${x}</th>`).join('')}</tr>`).join('');
+function drawDecide(){const N=C.map(c=>[c,net(c)]).sort((a,b)=>b[1]-a[1]),mx=Math.max(1,...N.map(x=>Math.abs(x[1])));
+ $('net').innerHTML=N.map(([c,v])=>`<div style="--c:${v<0?'var(--mut)':c.h}"><div class="t"><b>${c.n}</b><strong>${inr(v)}</strong></div><div class="bar"><i style="width:${Math.max(1,Math.abs(v)/mx*100)}%"></i></div><small class="mut" style="font-size:14px">${v<0?'Fee is higher than the value counted here':'Ahead of its fee'}</small></div>`).join('');
+ const I2=(i,v)=>{const e=$(i);if(document.activeElement!=e)e.value=v};I2('n-visits',visits());I2('n-worth',worth());C.forEach(c=>I2('n-'+c.id,feeOf(c)));
+ $('tog').innerHTML=`<div class="list">${ALL.filter(x=>x.v).map(x=>`<button class="row" role="switch" aria-checked="${isOn(x)}" data-on="${x.id}"><span class="ic" style="--c:${x.c.h}">${svg(x.cat)}</span><div><b>${x.t}</b><small>${x.c.n}. ${x.c.id=='hdfc'||x.id=='pnb-mmt'?'Up to ':''}${inr(x.v)} a year</small></div><span class="pill" style="${isOn(x)?`background:${x.c.h};color:#fff`:''}">${isOn(x)?'Counted':'Skipped'}</span></button>`).join('')}</div>`}
+
+/* offers, sources */
+function drawOffers(){$('of').innerHTML=['Visa','RuPay'].map(k=>`<button data-of="${k}" class="${k==of?'on':''}">${k}</button>`).join('');
+ $('ocov').innerHTML=`<div class="warn">${of=='Visa'?'<b>For your SBI and ICICI cards</b>Your HDFC card may not qualify. HDFC’s golf terms describe its Platinum as Visa Signature or Mastercard World, and these offers are for Visa Classic and Platinum debit cards.':'<b>For your BOB and PNB cards</b>RuPay lists 65 domestic offers. These are the debit-friendly ones I could read. Check the rest on its offers page.'}</div>`;
+ const q=$('oq').value.toLowerCase();$('olist').innerHTML=O.map((o,i)=>[o,i]).filter(([o])=>o.k==of&&(o.t+o.s).toLowerCase().includes(q)).map(([o,i])=>`<button class="row" data-o="${i}"><span class="ic">${svg('offers')}</span><div><b>${esc(o.t)}</b><small>${esc(o.s)}</small></div>${o.end?`<span class="pill ${o.end==E?'w1':''}">${o.end.replace(' 2026','').replace(' 2027',' ’27')}</span>`:''}</button>`).join('')||'<div class="row"><div>No offers match.</div></div>'}
+$('gaps').innerHTML=[['Reddit and X','I couldn’t open Reddit, and X needs a sign-in. User reports here come from DesiDime. TechnoFino wasn’t read.'],['RuPay Select after 31 December','The end date comes from forum users. I found no official notice.'],['BOB lounge access','The bank still lists it. RuPay ended it for standard Platinum cards.'],['SBI Visa Platinum','SBI’s product page returned an error. Fee, limits, lounge and insurance need checking with SBI.'],['Your exact HDFC version','Offers differ by network. Look for the Visa or Mastercard logo on your card.']].map(([t,s])=>`<div class="row"><div><b>${t}</b><small>${s}</small></div></div>`).join('');
+$('srcs').innerHTML=Object.values(S0).map(([t,u])=>`<a class="row" style="text-decoration:none;min-height:52px" href="${esc(u)}" target="_blank" rel="noopener"><div>${t}</div></a>`).join('');
+
+/* sheet */
+const src=l=>`<div class="src"><b>Sources</b>${l.map(k=>`<a href="${esc(S0[k][1])}" target="_blank" rel="noopener">${S0[k][0]}</a>`).join('')}</div>`;let lastF=null;
+function open(h){$('sb').innerHTML=h;if(!$('sheet').classList.contains('on')){lastF=document.activeElement;$('sheet').scrollTop=0;$('sheet').style.setProperty('--y','0px')}$('sheet').classList.add('on');$('dim').classList.add('on');$('app').classList.add('back');$('app').inert=true;$('tab').classList.add('hide');$('x').focus({preventScroll:true})}
+function close(){const n=$('note');if(n&&cur&&n.value!=(D[cur]?.note||''))put(cur,{...D[cur],note:n.value});cur=null;$('sheet').classList.remove('on','drag');$('dim').classList.remove('on');$('app').classList.remove('back');$('app').inert=false;$('tab').classList.remove('hide');lastF?.isConnected&&lastF.focus({preventScroll:true})}
+function sheetB(id){const x=by[id],u=used(x);cur=id;const lg=(D[id]?.log||[]).slice(-6).reverse();
+ open(`<span class="mut">${x.c.n}</span><h2>${x.t}</h2><p style="font-size:19px">${x.s}</p>${x.st=='c'?'<div class="warn">Sources disagree or leave something out. Confirm with the bank first.</div>':x.st=='r'?'<div class="warn">From comparison sites, not the bank.</div>':''}
+ ${x.p?`<div class="two"><button class="btn" style="background:${x.c.h}" data-use="${id}" ${u>=x.n?'disabled':''}>${u>=x.n?'All used '+PN[x.p]:`Mark used (${u} of ${x.n})`}</button><button class="btn g" data-undo="${id}" ${u?'':'disabled'}>Undo</button></div>`:''}
+ <dl><div><dt>Rules</dt><dd>${x.rule}</dd></div>${x.how?`<div><dt>How to use it</dt><dd>${x.how}</dd></div>`:''}${lg.length?`<div><dt>Your uses</dt><dd>${lg.map(t=>new Date(t).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})).join(', ')}</dd></div>`:''}</dl>
+ <label><b>Your note</b><textarea id="note" placeholder="Voucher expiry, branch reply. Don't save card numbers or PINs."></textarea></label><div style="margin-top:16px">${src(x.src)}</div>`);$('note').value=D[id]?.note||''}
+function sheetO(i){const o=O[i];open(`<span class="mut">${o.k} offer</span><h2>${esc(o.t)}</h2><p style="font-size:19px">${esc(o.s)}</p>${o.code?`<div class="code">${o.code}<button class="btn" data-copy="${o.code}">Copy</button></div>`:''}<dl><div><dt>Terms</dt><dd>${o.d}</dd></div>${o.end?`<div><dt>${o.u?'Dates':'Valid until'}</dt><dd>${o.end}</dd></div>`:''}</dl>${src([o.u||(o.k=='Visa'?(['Qatar Airways','IHG Hotels','Tata CLiQ Luxury'].includes(o.t)?'vall':/concierge|Lost/.test(o.t)?'vp':'visa'):/Spotify|ET Prime|Wall|Lionsgate/.test(o.t)?'ri':'rd')])}`)}
+{let y0=null;const g=$('grab'),s=$('sheet');g.onpointerdown=e=>{if(e.target.id=='x')return;y0=e.clientY;g.setPointerCapture(e.pointerId);s.classList.add('drag')};g.onpointermove=e=>{if(y0!=null)s.style.setProperty('--y',Math.max(0,e.clientY-y0)+'px')};g.onpointerup=g.onpointercancel=e=>{if(y0==null)return;const d=e.clientY-y0;y0=null;s.classList.remove('drag');d>110?close():s.style.setProperty('--y','0px')}}
+$('x').onclick=close;$('dim').onclick=close;addEventListener('keydown',e=>{if(!$('sheet').classList.contains('on'))return;if(e.key=='Escape')close();if(e.key=='Tab'){const f=[...$('sheet').querySelectorAll('button:not(:disabled),a,textarea')],a=document.activeElement;if(e.shiftKey&&a==f[0]){e.preventDefault();f.at(-1).focus()}else if(!e.shiftKey&&a==f.at(-1)){e.preventDefault();f[0].focus()}}});
+
+/* tabs */
+const TB=[['cards','Cards'],['track','Track'],['decide','Decide'],['offers','Offers'],['sources','Sources']];
+$('tab').innerHTML='<i></i>'+TB.map(([k,n])=>`<button data-tab="${k}">${svg(k)}${n}</button>`).join('');
+function show(k,push){if(!TB.some(t=>t[0]==k))k='cards';const a=TB.findIndex(t=>t[0]==tab),z=TB.findIndex(t=>t[0]==k);if(k!=tab)scrollTo(0,0);tab=k;$('app').style.setProperty('--d',z>=a?1:-1);TB.forEach(([t],i)=>{$('v-'+t).classList.toggle('on',t==k);const e=$('tab').children[i+1];e.classList.toggle('on',t==k);t==k?e.setAttribute('aria-current','page'):e.removeAttribute('aria-current')});$('tab').firstChild.style.transform=`translateX(${z*100}%)`;if(push)location.hash=k;if(k=='cards'){const s=slots[card];deck.scrollLeft=s.offsetLeft-deck.offsetLeft+s.offsetWidth/2-deck.clientWidth/2;pose()}}
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+function draw(){drawCard();drawTrack();drawDecide();drawOffers()}
+$('q').oninput=drawList;$('oq').oninput=drawOffers;
+document.addEventListener('submit',e=>{e.preventDefault();const i=e.target.dataset.sp;if(!i)return;const n=$('amt-'+i),a=+n.value;if(!(a>0))return toast('Enter an amount first');if(put('spend-'+i,{log:[...(D['spend-'+i]?.log||[]),{t:Date.now(),a}]})){n.value='';toast(inr(a)+' added')}});
+$('nums').addEventListener('change',e=>{const k=e.target.id.slice(2),v=Math.max(0,+e.target.value||0),s=set();put('settings',k=='visits'||k=='worth'?{...s,[k]:v}:{...s,fee:{...s.fee,[k]:v}})});
+document.addEventListener('click',e=>{const t=e.target.closest('[data-f],[data-go],[data-b],[data-use],[data-undo],[data-cat],[data-tf],[data-of],[data-o],[data-on],[data-td],[data-tab],[data-unsp],[data-copy]');if(!t)return;const d=t.dataset;
+ if(d.f)+d.f==card?t.classList.toggle('f'):go(+d.f);else if(d.go)go(+d.go);else if(d.b)sheetB(d.b);
+ else if(d.use){const x=by[d.use];if(used(x)>=x.n)return sheetB(x.id);const n=$('note'),o={...D[x.id],log:[...(D[x.id]?.log||[]),Date.now()]};if(cur&&n)o.note=n.value;if(put(x.id,o)){toast(x.t+' marked used');if(cur)sheetB(x.id);else document.querySelector(`#tlist [data-use="${x.id}"]`)?.classList.add('pop')}}
+ else if(d.undo){const x=by[d.undo],n=$('note'),o={...D[x.id],log:(D[x.id]?.log||[]).slice(0,-1)};if(n)o.note=n.value;if(put(x.id,o)){toast('Last use removed');sheetB(x.id)}}
+ else if(d.cat){cat=d.cat;drawCard()}else if(d.tf){tf=d.tf;drawTrack()}else if(d.of){of=d.of;drawOffers()}else if(d.o)sheetO(+d.o);
+ else if(d.on){const s=set();put('settings',{...s,on:{...s.on,[d.on]:!isOn(by[d.on])}})}else if(d.td)put(d.td,{done:!D[d.td]?.done});
+ else if(d.unsp){const L=D['spend-'+d.unsp]?.log||[];if(!L.length)return toast('Nothing to undo');put('spend-'+d.unsp,{log:L.slice(0,-1)})&&toast('Last entry removed')}
+ else if(d.tab)show(d.tab,1);else if(d.copy)navigator.clipboard.writeText(d.copy).then(()=>toast('Code copied')).catch(()=>toast('Couldn’t copy. Select the code instead'))});
+
+/* storage: private to the viewer; falls back to this browser */
+const local=()=>{if(ready)return;try{D=JSON.parse(localStorage.getItem(LS))||{}}catch{D={}}ready=1;$('save').textContent='Saved in this browser only.';draw()};
+(async()=>{const slow=setTimeout(()=>{if(!ready)$('save').textContent='Still connecting. You can browse, but changes can’t be saved yet.'},1e4);
+ try{const d=await window.claude?.use?.('db'),u=await window.claude?.use?.('user');const id=d&&u&&await u.id();if(!id){clearTimeout(slow);return local()}uid=id;
+  d.collection('data/users/'+uid).onSnapshot(s=>{if(s.metadata?.fromCache&&!s.docs.length&&!ready)return;clearTimeout(slow);const n={};s.docs.forEach(x=>n[x.id]=x.data());D=n;db=d;ready=1;$('save').textContent='Saved to your account. Only you can see it.';draw()},()=>{clearTimeout(slow);$('save').textContent='Couldn’t load your saved data. Reload to try again.'})}catch{clearTimeout(slow);local()}})();
+
+draw();show(location.hash.slice(1)||'cards');const hot=window.claude?.hot;hot?.snapshot?.(()=>({card,tab}));const boot=d=>{if(d?.card)go(d.card)};hot?.ready?hot.ready(boot):boot(hot?.data);
+new ResizeObserver(()=>pose()).observe(deck);pose();
+}</script></body></html>
